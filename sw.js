@@ -1,6 +1,6 @@
 // Funciona offline: guarda o app no celular e usa a cópia guardada sem internet.
 // Também recebe os avisos diários e monta o texto com o que ainda falta no dia.
-const VERSION = "v10-2026-11-28";
+const VERSION = "v11-2026-11-30";
 const APP = "app-" + VERSION;
 const FONTS = "fonts-v1";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
@@ -122,7 +122,7 @@ function compose(slot, S) {
   if (C.n < 1) return { title: "O desafio ainda não começou", body: "Ajuste a data de início em Mais → Ajustes." };
   switch (slot) {
     case "acordar":
-      return { title: "⏰ Dia " + C.n + ". Ativação" + (k28(S) ? " · desafio 28: dia " + k28(S) : ""), body: "Luz mais forte da casa, copo d'água, Alpha GPC e 5 min de movimento. " + (k28(S) >= 4 ? "Dispense este aviso e vire o celular: 30 min sem tela, até 03h00." : "Celular longe.") + " Comece a estudar até 02h45." };
+      return { title: "⏰ Dia " + C.n + ". Ativação" + (k28(S) ? " · desafio 28: dia " + k28(S) : ""), body: "Luz mais forte da casa, copo d'água, Alpha GPC + tirosina e 5 min de movimento. " + (k28(S) >= 4 ? "Dispense este aviso e vire o celular: 30 min sem tela, até 03h00." : "Celular longe.") + " Comece a estudar até 02h45." };
     case "revleve":
       return P("engrenar")
         ? { title: "🧠 Revisão leve: 15 min", body: k28(S) >= 4 ? "Caderno de Erros ou flashcards no papel. Celular só depois das 03h00; marque no app depois." : "Flashcards ou Caderno de Erros. Comece até 02h45 e marque no app." }
@@ -151,15 +151,17 @@ function compose(slot, S) {
     case "moinho":
       return { title: "🏭 Moinho", body: "Garrafa de água por perto. Café só até o almoço." + (P("treino") && (C.dow === 2 || C.dow === 4) ? " Treino de hoje ainda não marcado." : "") };
     case "moinho2":
-      return { title: "🏭 Volta ao moinho", body: "Sem café a partir de agora. Água por perto." + (P("supl") ? " Tomou Q10, vitamina D+K e creatina no almoço?" : "") };
+      return { title: "🏭 Volta ao moinho", body: "Sem café a partir de agora. Água por perto." + (P("supl") ? " Tomou ômega-3, creatina, Q10 e vitamina D+K no almoço?" : "") };
     case "jantar":
       return { title: "🍽️ Família e jantar", body: "Jantar até 18h: proteína, fruta e pão integral, leve. Depois, magnésio." };
     case "agua":
       if (!P("agua")) return { title: "✓ Água do dia marcada", body: "Siga firme." };
       return { title: "💧 Água", body: "Meta: " + (k28(S) ? agua28(S) + " no dia (desafio 28)" : "2,5 a 3 L no dia") + ". Garrafa sempre por perto." };
+    case "tirosina":
+      return { title: "💊 Tirosina", body: "Agora, com o estômago vazio, 30 min antes do almoço." };
     case "almoco": {
       const tr = C.dow === 0 || C.dow === 2 || C.dow === 4;
-      return { title: "🍽️ Almoço e suplementos", body: "Proteína, arroz, feijão e salada, sem exagero. Q10, vitamina D+K e creatina" + (tr ? "" : " + farinha de beterraba") + "." + (C.we ? "" : " Depois, 30 min de questões curtas ou flashcards.") + (k28(S) ? " Desafio 28: 10 min de leitura" + (k28(S) >= 18 ? ", 10 min de meditação" : "") + (tr ? "" : " e 15 min de caminhada") + "." : "") };
+      return { title: "🍽️ Almoço e suplementos", body: "Proteína, arroz, feijão e salada, sem exagero. Ômega-3, creatina, Q10 e vitamina D+K" + (tr ? "" : " + farinha de beterraba") + "." + (C.we ? "" : " Depois, 30 min de questões curtas ou flashcards.") + (k28(S) ? " Desafio 28: 10 min de leitura" + (k28(S) >= 18 ? ", 10 min de meditação" : "") + (tr ? "" : " e 15 min de caminhada") + "." : "") };
     }
     case "tarde":
       return C.dow === 6

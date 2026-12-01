@@ -10,7 +10,7 @@ webpush.setVapidDetails("mailto:avisos@100dias.app", PUBLIC, PRIVATE);
 
 // Horários de Brasília, em minutos desde a meia-noite, por dia da semana (0 = domingo).
 // Rotina de nov/2026: um aviso para cada evento do dia.
-const BASE = { acordar: 150, revleve: 160, estudo: 175, agua: 600, almoco: 720, jantar: 1020, fechar: 1140 };
+const BASE = { acordar: 150, revleve: 160, estudo: 175, agua: 600, tirosina: 690, almoco: 720, jantar: 1020, fechar: 1140 };
 const UTIL = { banho: 390, moinho: 450, moinho2: 810, revisao: 1080 };
 const TAB = {
   0: Object.assign({}, BASE, { treino: 330, familia: 405, tarde: 840, semanal: 1080 }),
@@ -31,6 +31,7 @@ const CRON = {
   "42 9 * * 0": () => "familia",
   "27 10 * * 1-6": () => "moinho",
   "57 12 * * *": () => "agua",
+  "27 14 * * *": () => "tirosina",
   "57 14 * * *": () => "almoco",
   "27 16 * * 1-5": () => "moinho2",
   "57 16 * * 0,6": () => "tarde",
