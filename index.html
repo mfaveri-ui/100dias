@@ -945,7 +945,7 @@ var ROUTINE_OCT="SEGUNDA A SEXTA (moinho 07h30–12h00 / 13h30–17h00)\n"+
 "20h00  Dormir";
 
 var ROUTINE="SEGUNDA A SEXTA (moinho 07h30–12h00 / 13h30–17h00)\n"+
-"02h30–02h40  Ativação: luz forte, água, Alpha GPC + tirosina e 5 min de movimento. Celular longe\n"+
+"02h30–02h40  Ativação: luz forte, água, Alpha GPC + tirosina + L-teanina e 5 min de movimento. Celular longe\n"+
 "02h40–02h55  Revisão leve: flashcards ou Caderno de Erros (aquece o cérebro)\n"+
 "02h55–05h30  ESTUDO PRINCIPAL: teoria nova + questões difíceis (pausa a cada 50–60 min)\n"+
 "05h30–06h30  Seg, qua e sex: estudo extra (questões, lei seca ou flashcards)\n"+
@@ -953,6 +953,7 @@ var ROUTINE="SEGUNDA A SEXTA (moinho 07h30–12h00 / 13h30–17h00)\n"+
 "06h30–07h30  Banho, refeição e deslocamento\n"+
 "11h30  Tirosina (estômago vazio, antes do almoço)\n"+
 "12h00–13h30  Almoço + ômega-3, creatina, Q10 e vitamina D+K + 30 min de estudo leve\n"+
+"14h30  L-teanina (12 h depois da primeira dose)\n"+
 "17h00–18h00  Família e jantar (até 18h)\n"+
 "18h00–19h00  Magnésio + Caderno de Erros (30 min) + definir a 1ª tarefa de amanhã\n"+
 "19h00–19h30  Fechar o dia, desligar telas, celular fora do quarto\n"+
@@ -996,7 +997,7 @@ var QMAT_DEF=[
   ["ing","Inglês",1,70]];
 function defaults(){
   return {
-    v:1, updatedAt:0, mig:{redes2:true,c75:true,r4h:true,est75:true,t1:true,t30:true,h230:true,jj:true,foco1:true,r2611:true,sup3011:true},
+    v:1, updatedAt:0, mig:{redes2:true,c75:true,r4h:true,est75:true,t1:true,t30:true,h230:true,jj:true,foco1:true,r2611:true,sup3011:true,sup0212:true},
     startDate:ymd(new Date()),
     c75:{start:ymd(new Date())},
     conc:{edital:"2026-12-15",prova:"2027-03-14",cov:[{d:"2026-10-01",p:12}],sims:[],disc:[],marcos:{}},
@@ -1019,7 +1020,7 @@ function defaults(){
         {id:"prato",label:"Proteína em todas as refeições; almoço sem exagero",type:"check"},
         {id:"cafe",label:"Café só até o almoço",type:"check"},
         {id:"jantar",label:"Jantar até 18h",type:"check"},
-        {id:"supl",label:"Suplementos nos horários (02h30 · 11h30 · almoço · magnésio)",type:"check"}
+        {id:"supl",label:"Suplementos nos horários (02h30 · 11h30 · almoço · 14h30 · magnésio)",type:"check"}
       ],
       fe:[],
       financas:[],
@@ -1176,6 +1177,14 @@ function normalize(st){
       .replace("12h00–13h30  Almoço + Q10, vitamina D+K e creatina + 30 min de estudo leve","11h30  Tirosina (estômago vazio, antes do almoço)\n12h00–13h30  Almoço + ômega-3, creatina, Q10 e vitamina D+K + 30 min de estudo leve");
     AREAS.forEach(function(a){(st.habits[a.id]||[]).forEach(function(h){if(h&&h.id==="supl")h.label="Suplementos nos horários (02h30 · 11h30 · almoço · magnésio)"})});
     st.mig.sup3011=true;st._migSave=true;
+  }
+  if(!st.mig.sup0212){
+    // 02/12/2026: L-teanina 200 mg de 12 em 12 h (02h30 e 14h30)
+    if(typeof st.routine==="string")st.routine=st.routine
+      .replace("Alpha GPC + tirosina e 5 min de movimento","Alpha GPC + tirosina + L-teanina e 5 min de movimento")
+      .replace("vitamina D+K + 30 min de estudo leve\n","vitamina D+K + 30 min de estudo leve\n14h30  L-teanina (12 h depois da primeira dose)\n");
+    AREAS.forEach(function(a){(st.habits[a.id]||[]).forEach(function(h){if(h&&h.id==="supl")h.label="Suplementos nos horários (02h30 · 11h30 · almoço · 14h30 · magnésio)"})});
+    st.mig.sup0212=true;st._migSave=true;
   }
   st.foco=st.foco||{};if(!st.foco.setup||typeof st.foco.setup!=="object")st.foco.setup={};
   if(!Array.isArray(st.foco.planos))st.foco.planos=FOCO_PLANOS.slice();
@@ -1814,9 +1823,9 @@ function renderFood(id,n){
   var acordar=o==="B"?"Copo d'água e café da manhã leve: ovos, fruta, pão integral ou tapioca.":o==="A"?"Copo d'água. Café a partir de 30 min depois de acordar. Jejum até depois do treino ou do estudo extra.":"Copo d'água. Escolha acima a opção que está testando nesta semana.";
   var manha=o==="B"?"Lanche: fruta + iogurte natural ou castanhas.":"Quebra do jejum: ovos, fruta, pão integral ou tapioca, iogurte natural.";
   e.innerHTML="<h3>Alimentação do dia<span>"+(o?"Opção "+o+(o==="A"?" · jejum curto":" · sem jejum"):"teste A ou B")+"</span></h3>"+sw+
-    "<div class='ml'><div class='k'>02h30</div><div><b>Ao acordar</b><p>"+esc(acordar)+"</p><p>Suplementos: <b>Alpha GPC</b> e <b>tirosina</b>"+(tr?", mais <b>farinha de beterraba</b> (dia de treino; quebra o jejum)":"")+".</p></div></div>"+
+    "<div class='ml'><div class='k'>02h30</div><div><b>Ao acordar</b><p>"+esc(acordar)+"</p><p>Suplementos: <b>Alpha GPC</b>, <b>tirosina</b> e <b>L-teanina</b>"+(tr?", mais <b>farinha de beterraba</b> (dia de treino; quebra o jejum)":"")+".</p></div></div>"+
     "<div class='ml'><div class='k'>06h30</div><div><b>"+(o==="B"?"Lanche":"Primeira refeição")+"</b><p>"+esc(manha)+"</p></div></div>"+
-    "<div class='ml'><div class='k'>12h00</div><div><b>Almoço</b><p>Arroz, feijão, proteína e salada. Satisfeito, não estufado: evita a moleza das 14h.</p><p>Proteína de hoje: <b>"+esc(f.alm)+"</b>.</p><p>11h30, estômago vazio: <b>tirosina</b>.</p><p>No almoço: <b>ômega-3, creatina, Q10 e vitamina D+K</b>"+(tr?"":" + farinha de beterraba")+".</p></div></div>"+
+    "<div class='ml'><div class='k'>12h00</div><div><b>Almoço</b><p>Arroz, feijão, proteína e salada. Satisfeito, não estufado: evita a moleza das 14h.</p><p>Proteína de hoje: <b>"+esc(f.alm)+"</b>.</p><p>11h30, estômago vazio: <b>tirosina</b>.</p><p>No almoço: <b>ômega-3, creatina, Q10 e vitamina D+K</b>"+(tr?"":" + farinha de beterraba")+".</p><p>14h30: <b>L-teanina</b> (12 h depois da primeira).</p></div></div>"+
     "<div class='ml'><div class='k'>15h00</div><div><b>Lanche (opcional)</b><p>"+esc(f.fru)+" ou iogurte natural.</p></div></div>"+
     "<div class='ml'><div class='k'>até 18h</div><div><b>Jantar</b><p>Proteína, fruta e pão integral, leve. Sugestão: <b>"+esc(f.jan)+"</b>.</p><p>Depois do jantar: <b>magnésio</b>.</p></div></div>"+
     "<p class='foot'>Água: 2,5 a 3 L no dia, garrafa na mesa de estudo. Café só até o almoço. Peixe 2 a 3 vezes por semana. Gripado: pause o jejum e coma ao acordar.</p>";
@@ -2152,7 +2161,7 @@ document.getElementById("qEdit").addEventListener("click",function(e){
 // ---------- AGORA: o que fazer neste momento ----------
 var BL_CLOSE={f:"19:00",t:"19:30",ti:"Fechar o dia",d:"Registre o que falta, desligue as telas e deixe o celular fora do quarto. Dormir às 19h30: 7 h de sono são parte do estudo.",k:"close",h:["horas","agua","prato","cafe","porno","masturb","celquarto","feedlimpo"]};
 var BL_MORNING=[
-  {f:"02:30",t:"02:40",ti:"Ativação",d:"Luz mais forte da casa, copo d'água, Alpha GPC + tirosina e 5 min de movimento (polichinelos, agachamentos, alongamento). Celular longe até o fim do primeiro bloco.",h:["sono","ativacao"]},
+  {f:"02:30",t:"02:40",ti:"Ativação",d:"Luz mais forte da casa, copo d'água, Alpha GPC + tirosina + L-teanina e 5 min de movimento (polichinelos, agachamentos, alongamento). Celular longe até o fim do primeiro bloco.",h:["sono","ativacao"]},
   {f:"02:40",t:"02:55",ti:"Revisão leve",d:"15 min de flashcards ou Caderno de Erros. Aquece o cérebro; o pesado vem depois. Comece até 02h45.",h:["engrenar"],k:"study"},
   {f:"02:55",t:"05:30",ti:"Estudo principal",d:"Teoria nova e questões difíceis, a tarefa que você deixou definida ontem. Pausa de 5 min a cada 50–60 min: levantar, andar, água.",h:["quest"],k:"study"}];
 var BL_EXTRA={f:"05:30",t:"06:30",ti:"Estudo extra",d:"Algo dinâmico, porque o cérebro já está cansado: bateria de questões, lei seca ou flashcards.",k:"study"};
@@ -2165,7 +2174,7 @@ function blList(g){
     {f:"05:30",t:"06:45",ti:"Treino: longão",k:"treino",h:["treino"]},
     {f:"06:45",t:"12:00",ti:"Família e descanso",d:"Banho, refeição e tempo com a família. Água por perto."},
     {f:"12:00",t:"13:30",ti:"Almoço em família",d:"Tirosina às 11h30. No almoço: arroz, feijão, proteína e salada + ômega-3, creatina, Q10 e vitamina D+K.",h:["prato"]},
-    {f:"14:00",t:"16:00",ti:"Estudo da tarde",d:"Caderno de Erros, revisões D+7/D+30 ou discursiva. Depois, tempo livre sem culpa.",h:["erros"],k:"study"},
+    {f:"14:00",t:"16:00",ti:"Estudo da tarde",d:"Caderno de Erros, revisões D+7/D+30 ou discursiva. 14h30: L-teanina. Depois, tempo livre sem culpa.",h:["erros"],k:"study"},
     BL_DINNER,
     {f:"18:00",t:"19:00",ti:"Revisão semanal e véspera",d:"Magnésio. 15 min de revisão da semana: horas, acertos por matéria e o que ajustar. Deixe a 1ª tarefa de segunda definida.",h:["tarefa","supl"],k:"weekly"},
     BL_CLOSE]);
@@ -2173,12 +2182,12 @@ function blList(g){
     {f:"06:30",t:"07:30",ti:"Banho, refeição e deslocamento",d:"Leve a garrafa de água."},
     {f:"07:30",t:"12:00",ti:"Moinho",d:"Sábado vai até o meio-dia. Água sempre por perto; café só até o almoço.",k:"work"},
     {f:"12:00",t:"14:00",ti:"Almoço e descanso",d:"Tirosina às 11h30. No almoço: arroz, feijão, proteína e salada + ômega-3, creatina, Q10, vitamina D+K e farinha de beterraba.",h:["prato"]},
-    {f:"14:00",t:"17:00",ti:"Simulado ou bateria de questões",d:"Matérias de maior peso, no estilo da banca. Registre os erros.",k:"study"},
+    {f:"14:00",t:"17:00",ti:"Simulado ou bateria de questões",d:"Matérias de maior peso, no estilo da banca. Registre os erros. 14h30: L-teanina.",k:"study"},
     BL_DINNER,BL_EVENING,BL_CLOSE]:[
     {f:"06:30",t:"07:30",ti:"Banho, refeição e deslocamento",d:"Leve a garrafa de água: 2,5 a 3 L até a noite."},
     {f:"07:30",t:"12:00",ti:"Moinho",d:"Água por perto. Café só até o almoço.",k:"work"},
     {f:"12:00",t:"13:30",ti:"Almoço + estudo leve",d:"Arroz, feijão, proteína e salada; satisfeito, não estufado. Ômega-3, creatina, Q10 e vitamina D+K"+(am===BL_EXTRA?" + farinha de beterraba":"")+" (a tirosina vai às 11h30, antes de comer). Depois, 30 min de questões curtas ou flashcards.",h:["prato"],k:"study"},
-    {f:"13:30",t:"17:00",ti:"Moinho",d:"Água por perto. Sem café a partir de agora.",k:"work"},
+    {f:"13:30",t:"17:00",ti:"Moinho",d:"Água por perto. Sem café a partir de agora. 14h30: L-teanina.",k:"work"},
     BL_DINNER,BL_EVENING,BL_CLOSE];
   return BL_MORNING.concat([am]).concat(after);
 }
@@ -2318,7 +2327,7 @@ document.getElementById("notifCard").addEventListener("click",function(e){
   if(id==="nTest"){idbPut();setTimeout(function(){navigator.serviceWorker.ready.then(function(r){(r.active||navigator.serviceWorker.controller).postMessage({type:"teste",s:"fechar"});msg("Enviado. A notificação aparece em alguns segundos.")})},500)}
   if(id==="nOff"){navigator.serviceWorker.ready.then(function(r){return r.pushManager.getSubscription()}).then(function(s){return s&&s.unsubscribe()}).then(notifRefresh)}
 });
-var ALARMS=[["02h30","acordar","Ativação: luz, água, Alpha GPC + tirosina e movimento","todos os dias"],["02h40","revleve","Revisão leve (comece até 02h45)","todos os dias"],["02h55","estudo","Estudo principal","todos os dias"],["05h30","treino","Treino do dia","ter, qui e dom"],["05h30","questoes","Estudo extra: questões","seg, qua, sex e sáb"],["06h30","banho","Banho, refeição e deslocamento","seg a sáb"],["06h45","familia","Família e descanso","dom"],["07h30","moinho","Moinho","seg a sáb"],["10h00","agua","Água","todos os dias"],["11h30","tirosina","Tirosina antes do almoço","todos os dias"],["12h00","almoco","Almoço: ômega-3, creatina, Q10 e D+K","todos os dias"],["13h30","moinho2","Volta ao moinho","seg a sex"],["14h00","tarde","Simulado (sáb) / estudo da tarde (dom)","sáb e dom"],["17h00","jantar","Família e jantar até 18h","todos os dias"],["18h00","revisao","Magnésio, Caderno de Erros e véspera","seg a sáb"],["18h00","semanal","Revisão da semana","dom"],["19h00","fechar","Fechar o dia","todos os dias"]];
+var ALARMS=[["02h30","acordar","Ativação: luz, água, Alpha GPC + tirosina + L-teanina e movimento","todos os dias"],["02h40","revleve","Revisão leve (comece até 02h45)","todos os dias"],["02h55","estudo","Estudo principal","todos os dias"],["05h30","treino","Treino do dia","ter, qui e dom"],["05h30","questoes","Estudo extra: questões","seg, qua, sex e sáb"],["06h30","banho","Banho, refeição e deslocamento","seg a sáb"],["06h45","familia","Família e descanso","dom"],["07h30","moinho","Moinho","seg a sáb"],["10h00","agua","Água","todos os dias"],["11h30","tirosina","Tirosina antes do almoço","todos os dias"],["12h00","almoco","Almoço: ômega-3, creatina, Q10 e D+K","todos os dias"],["14h30","teanina","L-teanina","todos os dias"],["13h30","moinho2","Volta ao moinho","seg a sex"],["14h00","tarde","Simulado (sáb) / estudo da tarde (dom)","sáb e dom"],["17h00","jantar","Família e jantar até 18h","todos os dias"],["18h00","revisao","Magnésio, Caderno de Erros e véspera","seg a sáb"],["18h00","semanal","Revisão da semana","dom"],["19h00","fechar","Fechar o dia","todos os dias"]];
 function renderAlarms(){var c=document.getElementById("alarmList");if(!c)return;
   c.innerHTML="<table class='bench' style='width:100%;min-width:0'><tr><th>Hora</th><th>Evento</th><th></th></tr>"+ALARMS.map(function(a){return "<tr><td><b>"+a[0]+"</b></td><td>"+esc(a[2])+"<br><span class='small'>"+esc(a[3])+"</span></td><td><button type='button' class='linkbtn' data-alarm='"+a[1]+"'>testar</button></td></tr>"}).join("")+"</table><p class='small' id='alarmMsg' style='margin:8px 0 0'></p>"}
 document.getElementById("alarmList").addEventListener("click",function(e){var b=e.target.closest("button[data-alarm]");if(!b)return;var m=document.getElementById("alarmMsg");

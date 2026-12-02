@@ -1,6 +1,6 @@
 // Funciona offline: guarda o app no celular e usa a cópia guardada sem internet.
 // Também recebe os avisos diários e monta o texto com o que ainda falta no dia.
-const VERSION = "v11-2026-11-30";
+const VERSION = "v12-2026-12-02";
 const APP = "app-" + VERSION;
 const FONTS = "fonts-v1";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
@@ -122,7 +122,7 @@ function compose(slot, S) {
   if (C.n < 1) return { title: "O desafio ainda não começou", body: "Ajuste a data de início em Mais → Ajustes." };
   switch (slot) {
     case "acordar":
-      return { title: "⏰ Dia " + C.n + ". Ativação" + (k28(S) ? " · desafio 28: dia " + k28(S) : ""), body: "Luz mais forte da casa, copo d'água, Alpha GPC + tirosina e 5 min de movimento. " + (k28(S) >= 4 ? "Dispense este aviso e vire o celular: 30 min sem tela, até 03h00." : "Celular longe.") + " Comece a estudar até 02h45." };
+      return { title: "⏰ Dia " + C.n + ". Ativação" + (k28(S) ? " · desafio 28: dia " + k28(S) : ""), body: "Luz mais forte da casa, copo d'água, Alpha GPC + tirosina + L-teanina e 5 min de movimento. " + (k28(S) >= 4 ? "Dispense este aviso e vire o celular: 30 min sem tela, até 03h00." : "Celular longe.") + " Comece a estudar até 02h45." };
     case "revleve":
       return P("engrenar")
         ? { title: "🧠 Revisão leve: 15 min", body: k28(S) >= 4 ? "Caderno de Erros ou flashcards no papel. Celular só depois das 03h00; marque no app depois." : "Flashcards ou Caderno de Erros. Comece até 02h45 e marque no app." }
@@ -157,6 +157,8 @@ function compose(slot, S) {
     case "agua":
       if (!P("agua")) return { title: "✓ Água do dia marcada", body: "Siga firme." };
       return { title: "💧 Água", body: "Meta: " + (k28(S) ? agua28(S) + " no dia (desafio 28)" : "2,5 a 3 L no dia") + ". Garrafa sempre por perto." };
+    case "teanina":
+      return { title: "💊 L-teanina", body: "Segunda cápsula do dia (12 h depois da primeira). Foco calmo para a tarde." };
     case "tirosina":
       return { title: "💊 Tirosina", body: "Agora, com o estômago vazio, 30 min antes do almoço." };
     case "almoco": {

@@ -16,13 +16,14 @@ on:
     - cron: "57 14 * * *"     # 12h00 almoço e suplementos
     - cron: "27 16 * * 1-5"   # 13h30 volta ao moinho
     - cron: "57 16 * * 0,6"   # 14h00 simulado (sáb) / estudo da tarde (dom)
+    - cron: "27 17 * * *"     # 14h30 L-teanina
     - cron: "57 19 * * *"     # 17h00 família e jantar
     - cron: "57 20 * * *"     # 18h00 Caderno de Erros e véspera (dom: revisão da semana)
     - cron: "57 21 * * *"     # 19h00 fechar o dia
   workflow_dispatch:
     inputs:
       slot:
-        description: "Aviso para testar: acordar, revleve, estudo, treino, questoes, banho, familia, moinho, agua, tirosina, almoco, moinho2, tarde, jantar, revisao, semanal ou fechar"
+        description: "Aviso para testar: acordar, revleve, estudo, treino, questoes, banho, familia, moinho, agua, tirosina, almoco, teanina, moinho2, tarde, jantar, revisao, semanal ou fechar"
         required: false
         default: "fechar"
 
